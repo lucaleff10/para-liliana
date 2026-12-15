@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carta para Liliana</title>
+<meta name="claude:search" content="Una carta virtual de reconciliación en forma de libreta. Tiene siete hojas: portada, dedicatoria con gatitos, carta, cosas que se extrañan, promesas, vales para marcar y una pregunta final.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Patrick+Hand&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px 14px;background:#111 radial-gradient(#2a2a2a 1px,transparent 1.5px) 0 0/6px 6px;color:#222;font-family:"Patrick Hand",cursive}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#libreta{display:grid;width:min(380px,100%);margin-top:18px;perspective:1400px;position:relative;cursor:pointer}
+.hoja{grid-area:1/1;background:#fdfdfa;border-radius:6px;padding:36px 22px 24px;min-height:560px;text-align:center;transform-origin:top;transition:transform .8s,opacity .8s;box-shadow:0 8px 24px #000a;backface-visibility:hidden}
+.pasada{transform:rotateX(110deg);opacity:0;pointer-events:none}
+.aro{position:absolute;top:-16px;width:14px;height:46px;border:4px solid #c9c9c9;border-radius:9px;z-index:5}
+h1{font-size:52px;line-height:1.15;color:#9b1c14;margin:40px 0 24px}
+.frase{font-size:25px;margin:8px 0}
+.nombre{font-family:"Dancing Script",cursive;font-size:54px;margin:6px 0 18px;overflow-wrap:anywhere}
+.nombre::before,.nombre::after{content:"♥";color:#e23b5a;font-size:28px;padding:0 8px}
+svg{width:100%;max-width:280px}
+.carta{text-align:left;font-size:19px;line-height:30px;background:repeating-linear-gradient(#fdfaf0 0 29px,#b9c3cc 29px 30px);padding-top:30px}
+.carta p{margin:0 0 30px}
+button{font:18px "Patrick Hand",cursive;background:#fff;border:0;border-radius:20px;padding:8px 22px;cursor:pointer}
+h2{font-family:"Dancing Script",cursive;font-size:36px;color:#9b1c14;margin:6px 0 20px}
+.nota{background:#fff3b0;padding:12px;margin:0 0 18px;font-size:21px;box-shadow:0 3px 8px #0003;rotate:-1.5deg}
+.nota:nth-of-type(even){rotate:1.5deg;background:#ffd9e1}
+.vale{display:block;width:100%;margin:0 0 16px;border:3px dashed #e23b5a;border-radius:12px;padding:14px;font-size:21px}
+.vale[aria-pressed=true]{background:#ffd9e1;text-decoration:line-through}
+.resp{margin:6px}#msg{font-size:24px;min-height:60px}
+.vuela{position:fixed;bottom:-30px;color:#ff5c7a;pointer-events:none;z-index:9;animation:sube 4s linear forwards}
+@keyframes sube{to{transform:translateY(-110vh);opacity:0}}
+#barra{display:flex;gap:12px;align-items:center;color:#fff;font-size:20px}
+</style>
+<main id="libreta">
+<span class="aro" style="left:14%"></span><span class="aro" style="right:14%"></span>
+<section class="hoja"><h1>CARTA<br>PARA<br>LILIANA</h1><div data-gatos></div></section>
+<section class="hoja"><p class="frase">Todavía quiero<br>todo contigo</p><div class="nombre" data-ella></div><div data-gatos></div></section>
+<section class="hoja carta">
+<p>Extraño reírnos por cualquier tontería y sentir que contigo todo era más fácil. Sé que me equivoqué y que hubo momentos en los que no te escuché como debía.</p>
+<p>No quiero poner excusas. Lo siento de verdad. Entiendo que necesites tiempo, y lo voy a respetar.</p>
+<p>Si quieres que lo intentemos, quiero demostrarte con hechos, poco a poco, que puedo cuidarte mejor.</p>
+<p style="text-align:right;margin:0">Con cariño, <span data-el></span> ♥</p>
+</section>
+<section class="hoja"><h2>Lo que extraño</h2><p class="nota">Tu risa, sobre todo cuando intentas aguantarla</p><p class="nota">Contarte cómo me fue en el día</p><p class="nota">Los planes que salían de la nada</p><p class="nota">Tus abrazos, que lo calmaban todo</p></section>
+<section class="hoja"><h2>Mis promesas</h2><p class="nota">Escucharte sin ponerme a la defensiva</p><p class="nota">Darte tiempo y atención de verdad</p><p class="nota">Decir lo que siento sin lastimarte</p><p class="nota">Demostrarlo con hechos, no solo hoy</p></section>
+<section class="hoja"><h2>Vales para ti</h2><p>Úsalos solo si tú quieres</p><button class="vale" aria-pressed="false">Vale por una conversación sin interrupciones</button><button class="vale" aria-pressed="false">Vale por tu comida favorita</button><button class="vale" aria-pressed="false">Vale por una tarde a tu elección</button><button class="vale" aria-pressed="false">Vale por un abrazo largo</button></section>
+<section class="hoja"><h2>¿Lo intentamos otra vez?</h2><div data-gatos></div><p><button class="resp" data-r="¡Gracias! Cuéntamelo, que quiero abrazarte ♥">Sí, hablemos</button><button class="resp" data-r="Está bien. Tómate el tiempo que necesites.">Necesito tiempo</button></p><p id="msg" aria-live="polite"></p></section>
+</main>
+<div id="barra"><button id="ant">Atrás</button><span id="num">1 / 7</span><button id="sig">Pasar hoja</button></div>
+<template id="t"><svg viewBox="0 0 280 180" role="img" aria-label="Dos gatitos con un corazón">
+<g stroke="#222" stroke-width="3" stroke-linejoin="round" fill="#f2a541"><path d="M45 95 40 45 68 65Q85 58 102 65L130 45 125 95Q125 135 85 135T45 95Z"/><path fill="#fff" d="M155 95 150 45 178 65Q195 58 212 65L240 45 235 95Q235 135 195 135T155 95Z"/></g>
+<g fill="none" stroke="#222" stroke-width="3" stroke-linecap="round"><path d="M62 92q8-9 16 0M93 92q8-9 16 0M172 92q8-9 16 0M203 92q8-9 16 0M76 108q5 8 10 0q5 8 10 0M186 108q5 8 10 0q5 8 10 0M85 135q10 35 55 20q45 15 55-20"/></g>
+<path fill="#e23b5a" d="M140 52C105 30 120 5 140 22C160 5 175 30 140 52Z"/></svg></template>
+<script>
+// Cambiar aquí los nombres
+const ELLA="Liliana", EL="Tu nombre";
+document.querySelector('[data-ella]').textContent=ELLA;
+document.querySelector('[data-el]').textContent=EL;
+document.querySelectorAll('[data-gatos]').forEach(d=>d.append(t.content.cloneNode(true)));
+const hojas=[...document.querySelectorAll('.hoja')];let n=0;
+function ver(k){n=(k+hojas.length)%hojas.length;hojas.forEach((h,i)=>{h.classList.toggle('pasada',i<n);h.style.zIndex=hojas.length-i;h.inert=i!==n});num.textContent=(n+1)+' / '+hojas.length;sig.textContent=n==hojas.length-1?'Al inicio':'Pasar hoja';ant.disabled=n==0}
+function corazones(){for(let i=0;i<18;i++){const c=document.createElement('span');c.className='vuela';c.textContent='♥';c.style.cssText=`left:${Math.random()*95}%;font-size:${16+Math.random()*26}px;animation-delay:${Math.random()}s`;c.onanimationend=()=>c.remove();document.body.append(c)}}
+libreta.onclick=e=>{const b=e.target.closest('button');if(!b)return ver(n+1);if(b.classList.contains('vale'))b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!='true');else{msg.textContent=b.dataset.r;if(b.textContent.startsWith('Sí'))corazones()}};
+sig.onclick=()=>ver(n+1);ant.onclick=()=>ver(n-1);ver(0);
+</script></body></html>
